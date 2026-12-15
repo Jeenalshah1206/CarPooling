@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+/* ── Custom Theme Tokens & Font Bindings ─────────────────────── */
+@theme {
+  --font-display: 'Sora', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-pine-deep: #0B2E25;
+  --color-pine: #0F3D2E;
+  --color-pine-light: #164D3B;
+  
+  --color-cream: #FAF6EE;
+  --color-cream-card: #FFFFFF;
+  --color-cream-muted: #F2EDE0;
+  --color-cream-border: #E5DFD1;
+
+  --color-coral: #FF6B4A;
+  --color-coral-hover: #E85A3B;
+  --color-sun: #FFC531;
+  --color-sun-muted: #FFF6DB;
+
+  --color-ink: #1A2421;
+  --color-ink-muted: #4A5A54;
+  --color-ink-subtle: #7A8D86;
+}
+
+/* ── Custom Base Typography & Canvas ─────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    background-color: #FAF6EE;
+    color: #1A2421;
+    -webkit-font-smoothing: antialiased;
+    selection-background-color: #FF6B4A;
+    selection-color: #FFFFFF;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ── Reusable Component Design System ────────────────────────── */
+@layer utilities {
+
+  /* ─ Page Container ─ */
+  .page-container {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 2.5rem 1rem;
+  }
+  @media (min-width: 640px) {
+    .page-container { padding-left: 1.5rem; padding-right: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .page-container { padding-left: 2rem; padding-right: 2rem; }
+  }
+
+  .form-group {
+    margin-bottom: 1.15rem;
+  }
+
+  .form-select {
+    width: 100%;
+    padding: 0.65rem 0.95rem;
+    border-radius: 0.75rem;
+    border: 1px solid #E5DFD1;
+    background-color: #FFFFFF;
+    color: #1A2421;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    outline: none;
+  }
+  .form-select:focus {
+    border-color: #0F3D2E;
+    box-shadow: 0 0 0 3px rgba(15, 61, 46, 0.12);
+  }
+
+  /* ─ Primary Coral CTA Button ─ */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.35rem;
+    border-radius: 0.75rem;
+    background-color: #FF6B4A;
+    color: #FFFFFF;
+    font-family: 'Sora', 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(255, 107, 74, 0.2);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .btn-primary:hover {
+    background-color: #E85A3B;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(255, 107, 74, 0.3);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(255, 107, 74, 0.2);
+  }
+  .btn-primary:focus {
+    outline: 2px solid #FF6B4A;
+    outline-offset: 2px;
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* ─ Pine Secondary Button ─ */
+  .btn-pine {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.35rem;
+    border-radius: 0.75rem;
+    background-color: #0F3D2E;
+    color: #FAF6EE;
+    font-family: 'Sora', 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(15, 61, 46, 0.15);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .btn-pine:hover {
+    background-color: #164D3B;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(15, 61, 46, 0.25);
+  }
+  .btn-pine:active {
+    transform: translateY(0);
+  }
+
+  /* ─ Secondary Warm Outline Button ─ */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.35rem;
+    border-radius: 0.75rem;
+    background-color: #FFFFFF;
+    color: #1A2421;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid #E5DFD1;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: all 0.2s ease;
+  }
+  .btn-secondary:hover {
+    background-color: #FAF6EE;
+    border-color: #D5CEBF;
+    color: #0F3D2E;
+    transform: translateY(-1px);
+  }
+  .btn-secondary:focus {
+    outline: 2px solid #0F3D2E;
+    outline-offset: 2px;
+  }
+
+  /* ─ Danger Button ─ */
+  .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.75rem;
+    background-color: #DC2626;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-danger:hover {
+    background-color: #B91C1C;
+    transform: translateY(-1px);
+  }
+
+  /* ─ Success Button ─ */
+  .btn-success {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.75rem;
+    background-color: #0F3D2E;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-success:hover {
+    background-color: #164D3B;
+  }
+
+  /* ─ Card Standard ─ */
+  .card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5DFD1;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(11, 46, 37, 0.04);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card:hover {
+    border-color: #D5CEBF;
+    box-shadow: 0 4px 12px rgba(11, 46, 37, 0.06);
+  }
+
+  /* ─ Form Inputs & Controls ─ */
+  .form-input {
+    width: 100%;
+    padding: 0.65rem 0.95rem;
+    border-radius: 0.75rem;
+    border: 1px solid #E5DFD1;
+    background-color: #FFFFFF;
+    color: #1A2421;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: #0F3D2E;
+    box-shadow: 0 0 0 3px rgba(15, 61, 46, 0.12);
+  }
+  .form-input::placeholder {
+    color: #7A8D86;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #4A5A54;
+    margin-bottom: 0.35rem;
+  }
+
+  .form-error {
+    font-size: 0.75rem;
+    color: #DC2626;
+    margin-top: 0.25rem;
+  }
+
+  /* ─ Status Badges ─ */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-confirmed,
+  .badge-published,
+  .badge-active {
+    background-color: #E8F5E9;
+    color: #1B5E20;
+    border: 1px solid #C8E6C9;
+  }
+  .badge-pending {
+    background-color: #FFF6DB;
+    color: #9A6700;
+    border: 1px solid #FFE699;
+  }
+  .badge-cancelled,
+  .badge-rejected,
+  .badge-suspended {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+  }
+  .badge-completed {
+    background-color: #F2EDE0;
+    color: #4A5A54;
+    border: 1px solid #E5DFD1;
+  }
+
+  /* ─ Nav Link & Dropdowns ─ */
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #4A5A54;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .nav-link:hover {
+    color: #0F3D2E;
+    background-color: rgba(15, 61, 46, 0.06);
+  }
+  .nav-link.active {
+    color: #0F3D2E;
+    background-color: #F2EDE0;
+  }
+
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.55rem 1rem;
+    font-size: 0.875rem;
+    color: #1A2421;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .dropdown-item:hover {
+    background-color: #FAF6EE;
+    color: #0F3D2E;
+  }
+
+  /* ─ Indian License Plate Styling ─ */
+  .license-plate {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: #FFFFFF;
+    border: 1.5px solid #1A2421;
+    border-radius: 0.35rem;
+    padding: 0.15rem 0.5rem;
+    font-family: 'Sora', monospace, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #1A2421;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .license-plate-ind {
+    color: #0B2E25;
+    font-size: 0.6rem;
+    font-weight: 800;
+    border-right: 1px solid #E5DFD1;
+    padding-right: 0.25rem;
+  }
+
+  /* ─ Cash / UPI Badge ─ */
+  .badge-payment-cash {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: #F2EDE0;
+    color: #0F3D2E;
+    border: 1px solid #E5DFD1;
+    border-radius: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+}

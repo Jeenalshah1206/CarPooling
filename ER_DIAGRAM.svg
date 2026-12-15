@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#0F3D2E" />
+    </marker>
+    <marker id="arrow-coral" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#FF6B4A" />
+    </marker>
+    <marker id="arrow-slate" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4A5A54" />
+    </marker>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0B2E25" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="1080" fill="#FAF6EE" />
+
+  <!-- Title -->
+  <text x="40" y="44" font-size="24" font-weight="800" fill="#0B2E25">RideShare (Carpooling) — Entity-Relationship Diagram</text>
+  <text x="40" y="68" font-size="13" fill="#4A5A54">Users supertype with separate Driver, Passenger &amp; Admin role tables and their respective relationships</text>
+
+  <!-- ==================== CONNECTORS ==================== -->
+  <!-- users -> driver (1:0..1) -->
+  <path d="M 180 355 L 180 415" stroke="#0F3D2E" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <rect x="128" y="372" width="104" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="180" y="385" font-size="11" font-weight="700" fill="#0F3D2E" text-anchor="middle">1 : 0..1 (role)</text>
+
+  <!-- users -> passenger (1:0..1) -->
+  <path d="M 320 230 L 365 230 L 365 690 L 320 690" stroke="#0F3D2E" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <rect x="330" y="450" width="76" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="368" y="463" font-size="11" font-weight="700" fill="#0F3D2E" text-anchor="middle">1 : 0..1</text>
+
+  <!-- users -> admin (1:0..1) -->
+  <path d="M 95 355 L 95 920 L 40 920" stroke="#4A5A54" stroke-width="2" fill="none" marker-end="url(#arrow-slate)" />
+
+  <!-- driver -> vehicles (1:N) -->
+  <path d="M 320 470 L 420 470 L 420 175 L 480 175" stroke="#0F3D2E" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <rect x="372" y="300" width="90" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="417" y="313" font-size="11" font-weight="700" fill="#0F3D2E" text-anchor="middle">1 : N owns</text>
+
+  <!-- driver -> rides (1:N) -->
+  <path d="M 320 505 L 480 505" stroke="#0F3D2E" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <rect x="352" y="484" width="96" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="400" y="497" font-size="11" font-weight="700" fill="#0F3D2E" text-anchor="middle">1 : N drives</text>
+
+  <!-- vehicles -> rides (1:N) -->
+  <path d="M 630 310 L 630 375" stroke="#0F3D2E" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <rect x="636" y="332" width="108" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="690" y="345" font-size="11" font-weight="700" fill="#0F3D2E" text-anchor="middle">1 : N (SET NULL)</text>
+
+  <!-- passenger -> bookings (1:N) -->
+  <path d="M 320 715 L 860 715 L 860 250 L 960 250" stroke="#0F3D2E" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <rect x="795" y="475" width="118" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="854" y="488" font-size="11" font-weight="700" fill="#0F3D2E" text-anchor="middle">1 : N books</text>
+
+  <!-- rides -> bookings (1:N) -->
+  <path d="M 780 480 L 835 480 L 835 215 L 960 215" stroke="#0F3D2E" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <rect x="775" y="330" width="115" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="832" y="343" font-size="11" font-weight="700" fill="#0F3D2E" text-anchor="middle">1 : N receives</text>
+
+  <!-- bookings -> driver_reviews (1:0..1) -->
+  <path d="M 1160 515 L 1160 580" stroke="#FF6B4A" stroke-width="2" fill="none" marker-end="url(#arrow-coral)" />
+  <rect x="1166" y="538" width="128" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="1230" y="551" font-size="11" font-weight="700" fill="#FF6B4A" text-anchor="middle">1 : 0..1 (UK, CASCADE)</text>
+
+  <!-- passenger -> driver_reviews (1:N writes) -->
+  <path d="M 320 750 L 960 750" stroke="#FF6B4A" stroke-width="2" stroke-dasharray="5,4" fill="none" marker-end="url(#arrow-coral)" />
+  <rect x="600" y="738" width="120" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="660" y="751" font-size="11" font-weight="700" fill="#FF6B4A" text-anchor="middle">1 : N writes review</text>
+
+  <!-- driver -> driver_reviews (1:N receives) -->
+  <path d="M 320 435 L 445 435 L 445 85 L 1470 85 L 1470 675 L 1360 675" stroke="#FF6B4A" stroke-width="1.8" stroke-dasharray="5,4" fill="none" marker-end="url(#arrow-coral)" />
+  <rect x="1340" y="505" width="126" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="1403" y="518" font-size="11" font-weight="700" fill="#FF6B4A" text-anchor="middle">1 : N rated_driver</text>
+
+  <!-- admin -> activity_logs (1:N audits) -->
+  <path d="M 320 885 L 480 885" stroke="#4A5A54" stroke-width="2" fill="none" marker-end="url(#arrow-slate)" />
+  <rect x="355" y="864" width="88" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="399" y="877" font-size="11" font-weight="700" fill="#4A5A54" text-anchor="middle">audits / exports</text>
+
+  <!-- admin -> contact_messages (1:N manages) -->
+  <path d="M 320 955 L 860 955 L 860 905 L 960 905" stroke="#4A5A54" stroke-width="2" fill="none" marker-end="url(#arrow-slate)" />
+  <rect x="560" y="944" width="130" height="18" rx="4" fill="#FAF6EE"/>
+  <text x="625" y="957" font-size="11" font-weight="700" fill="#4A5A54" text-anchor="middle">reads / marks read</text>
+
+  <!-- ==================== LEFT COLUMN: users + 3 role tables ==================== -->
+
+  <!-- TABLE: users -->
+  <g transform="translate(40,95)" filter="url(#shadow)">
+    <rect width="280" height="260" rx="10" fill="#FFFFFF" stroke="#E5DFD1" stroke-width="1.5"/>
+    <rect width="280" height="36" rx="10" fill="#0B2E25"/>
+    <rect y="20" width="280" height="16" fill="#0B2E25"/>
+    <text x="14" y="24" font-size="14" font-weight="700" fill="#FFFFFF">users (Auth &amp; Identity)</text>
+    <text x="14" y="58" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#FF6B4A">PK</tspan>  id : INT UNSIGNED</text>
+    <text x="14" y="80" font-size="12" fill="#1A2421">     name : VARCHAR(120)</text>
+    <text x="14" y="102" font-size="12" fill="#1A2421"><tspan font-weight="700" fill="#0F3D2E">UK</tspan>  email : VARCHAR(255)</text>
+    <text x="14" y="124" font-size="12" fill="#1A2421">     phone : VARCHAR(30)</text>
+    <text x="14" y="146" font-size="12" fill="#1A2421">     gender : ENUM(male,female,other)</text>
+    <text x="14" y="168" font-size="12" fill="#1A2421">     password_hash : VARCHAR(255)</text>
+    <text x="14" y="190" font-size="12" fill="#1A2421">     role : ENUM(passenger,driver,admin)</text>
+    <text x="14" y="212" font-size="12" fill="#1A2421">     status : ENUM(active,suspended)</text>
+    <text x="14" y="234" font-size="12" fill="#4A5A54">     created_at : DATETIME</text>
+  </g>
+
+  <!-- TABLE: driver -->
+  <g transform="translate(40,415)" filter="url(#shadow)">
+    <rect width="280" height="145" rx="10" fill="#FFFFFF" stroke="#0F3D2E" stroke-width="1.8"/>
+    <rect width="280" height="36" rx="10" fill="#0F3D2E"/>
+    <rect y="20" width="280" height="16" fill="#0F3D2E"/>
+    <text x="14" y="24" font-size="14" font-weight="700" fill="#FFFFFF">driver</text>
+    <text x="14" y="58" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#FF6B4A">PK/FK</tspan>  user_id : INT UNSIGNED (→ users.id)</text>
+    <text x="14" y="80" font-size="12" fill="#1A2421">     name, email, phone, gender</text>
+    <text x="14" y="102" font-size="12" fill="#1A2421">     status : ENUM(active,suspended)</text>
+    <text x="14" y="124" font-size="11" fill="#4A5A54" font-style="italic">• Owns vehicles, publishes rides</text>
+  </g>
+
+  <!-- TABLE: passenger -->
+  <g transform="translate(40,615)" filter="url(#shadow)">
+    <rect width="280" height="155" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8"/>
+    <rect width="280" height="36" rx="10" fill="#15803D"/>
+    <rect y="20" width="280" height="16" fill="#15803D"/>
+    <text x="14" y="24" font-size="14" font-weight="700" fill="#FFFFFF">passenger</text>
+    <text x="14" y="58" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#FF6B4A">PK/FK</tspan>  user_id : INT UNSIGNED (→ users.id)</text>
+    <text x="14" y="80" font-size="12" fill="#1A2421">     name, email, phone, gender</text>
+    <text x="14" y="102" font-size="12" fill="#1A2421">     status : ENUM(active,suspended)</text>
+    <text x="14" y="124" font-size="11" fill="#4A5A54" font-style="italic">• Books rides, shares pickup location</text>
+    <text x="14" y="142" font-size="11" fill="#4A5A54" font-style="italic">• Confirms completion &amp; writes reviews</text>
+  </g>
+
+  <!-- TABLE: admin -->
+  <g transform="translate(40,825)" filter="url(#shadow)">
+    <rect width="280" height="165" rx="10" fill="#FFFFFF" stroke="#4A5A54" stroke-width="1.8"/>
+    <rect width="280" height="36" rx="10" fill="#4A5A54"/>
+    <rect y="20" width="280" height="16" fill="#4A5A54"/>
+    <text x="14" y="24" font-size="14" font-weight="700" fill="#FFFFFF">admin</text>
+    <text x="14" y="58" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#FF6B4A">PK/FK</tspan>  user_id : INT UNSIGNED (→ users.id)</text>
+    <text x="14" y="80" font-size="12" fill="#1A2421">     name, email, status</text>
+    <text x="14" y="104" font-size="11" fill="#4A5A54" font-style="italic">• Moderates users, rides &amp; bookings</text>
+    <text x="14" y="124" font-size="11" fill="#4A5A54" font-style="italic">• Audits &amp; exports activity_logs</text>
+    <text x="14" y="144" font-size="11" fill="#4A5A54" font-style="italic">• Manages contact_messages</text>
+  </g>
+
+  <!-- ==================== MIDDLE COLUMN ==================== -->
+
+  <!-- TABLE: vehicles -->
+  <g transform="translate(480,100)" filter="url(#shadow)">
+    <rect width="300" height="210" rx="10" fill="#FFFFFF" stroke="#E5DFD1" stroke-width="1.5"/>
+    <rect width="300" height="36" rx="10" fill="#0F3D2E"/>
+    <rect y="20" width="300" height="16" fill="#0F3D2E"/>
+    <text x="14" y="24" font-size="14" font-weight="700" fill="#FFFFFF">vehicles</text>
+    <text x="14" y="58" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#FF6B4A">PK</tspan>  id : INT UNSIGNED</text>
+    <text x="14" y="80" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#1D4ED8">FK</tspan>  driver_id : INT UNSIGNED (→ driver)</text>
+    <text x="14" y="102" font-size="12" fill="#1A2421">     vehicle_category : ENUM(2w,3w,4w)</text>
+    <text x="14" y="124" font-size="12" fill="#1A2421">     make_model : VARCHAR(120)</text>
+    <text x="14" y="146" font-size="12" fill="#1A2421"><tspan font-weight="700" fill="#0F3D2E">UK</tspan>  registration_number : VARCHAR(50)</text>
+    <text x="14" y="168" font-size="12" fill="#1A2421">     color : VARCHAR(50)</text>
+    <text x="14" y="190" font-size="12" fill="#1A2421">     seat_capacity : TINYINT UNSIGNED</text>
+  </g>
+
+  <!-- TABLE: rides -->
+  <g transform="translate(480,375)" filter="url(#shadow)">
+    <rect width="300" height="315" rx="10" fill="#FFFFFF" stroke="#E5DFD1" stroke-width="1.5"/>
+    <rect width="300" height="36" rx="10" fill="#0F3D2E"/>
+    <rect y="20" width="300" height="16" fill="#0F3D2E"/>
+    <text x="14" y="24" font-size="14" font-weight="700" fill="#FFFFFF">rides</text>
+    <text x="14" y="58" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#FF6B4A">PK</tspan>  id : INT UNSIGNED</text>
+    <text x="14" y="80" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#1D4ED8">FK</tspan>  driver_id : INT UNSIGNED (→ driver)</text>
+    <text x="14" y="102" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#1D4ED8">FK</tspan>  vehicle_id : INT UNSIGNED (→ vehicles)</text>
+    <text x="14" y="124" font-size="12" fill="#1A2421">     origin : VARCHAR(255)</text>
+    <text x="14" y="146" font-size="12" fill="#1A2421">     destination : VARCHAR(255)</text>
+    <text x="14" y="168" font-size="12" fill="#1A2421">     departure_at : DATETIME</text>
+    <text x="14" y="190" font-size="12" fill="#1A2421">     total_seats / available_seats : TINYINT</text>
+    <text x="14" y="212" font-size="12" fill="#1A2421">     price_per_seat : DECIMAL(10,2)</text>
+    <text x="14" y="234" font-size="12" fill="#1A2421">     status : ENUM(published,cancelled,completed)</text>
+    <text x="14" y="256" font-size="12" fill="#1A2421">     gender_preference : ENUM(any,male,female)</text>
+    <text x="14" y="278" font-size="12" fill="#1A2421">     urgent_until : DATETIME</text>
+    <text x="14" y="300" font-size="12" fill="#4A5A54">     notes : TEXT | created_at : DATETIME</text>
+  </g>
+
+  <!-- TABLE: activity_logs -->
+  <g transform="translate(480,800)" filter="url(#shadow)">
+    <rect width="340" height="210" rx="10" fill="#FFFFFF" stroke="#E5DFD1" stroke-width="1.5"/>
+    <rect width="340" height="36" rx="10" fill="#4A5A54"/>
+    <rect y="20" width="340" height="16" fill="#4A5A54"/>
+    <text x="14" y="24" font-size="14" font-weight="700" fill="#FFFFFF">activity_logs (Audit &amp; Reporting)</text>
+    <text x="14" y="58" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#FF6B4A">PK</tspan>  id : BIGINT UNSIGNED</text>
+    <text x="14" y="80" font-size="12" fill="#1A2421">     actor_id : INT UNSIGNED</text>
+    <text x="14" y="102" font-size="12" fill="#1A2421">     actor_role : ENUM(passenger,driver,admin,system)</text>
+    <text x="14" y="124" font-size="12" fill="#1A2421">     action : VARCHAR(60)</text>
+    <text x="14" y="146" font-size="12" fill="#1A2421">     entity_type : VARCHAR(30) | entity_id : INT</text>
+    <text x="14" y="168" font-size="12" fill="#1A2421">     description : VARCHAR(255)</text>
+    <text x="14" y="190" font-size="12" fill="#4A5A54">     created_at : TIMESTAMP</text>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN ==================== -->
+
+  <!-- TABLE: bookings -->
+  <g transform="translate(960,155)" filter="url(#shadow)">
+    <rect width="400" height="360" rx="10" fill="#FFFFFF" stroke="#E5DFD1" stroke-width="1.5"/>
+    <rect width="400" height="36" rx="10" fill="#0F3D2E"/>
+    <rect y="20" width="400" height="16" fill="#0F3D2E"/>
+    <text x="14" y="24" font-size="14" font-weight="700" fill="#FFFFFF">bookings</text>
+    <text x="14" y="58" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#FF6B4A">PK</tspan>  id : INT UNSIGNED</text>
+    <text x="14" y="80" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#1D4ED8">FK</tspan>  ride_id : INT UNSIGNED (→ rides)</text>
+    <text x="14" y="102" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#1D4ED8">FK</tspan>  passenger_id : INT UNSIGNED (→ passenger)</text>
+    <text x="14" y="124" font-size="12" fill="#1A2421">     seats_requested : TINYINT UNSIGNED</text>
+    <text x="14" y="146" font-size="12" fill="#1A2421">     price_per_seat_snapshot : DECIMAL(10,2)</text>
+    <text x="14" y="168" font-size="12" fill="#1A2421">     total_price : DECIMAL(10,2)</text>
+    <text x="14" y="190" font-size="12" fill="#1A2421">     status : ENUM(pending,confirmed,rejected,cancelled,completed)</text>
+    <text x="14" y="212" font-size="12" fill="#1A2421">     passenger_confirmed_at : DATETIME</text>
+    <text x="14" y="234" font-size="12" fill="#1A2421">     message : TEXT</text>
+    <text x="14" y="256" font-size="12" fill="#0F3D2E" font-weight="600">     pickup_lat : DECIMAL(10,7)  [CHECK -90..90]</text>
+    <text x="14" y="278" font-size="12" fill="#0F3D2E" font-weight="600">     pickup_lng : DECIMAL(10,7)  [CHECK -180..180]</text>
+    <text x="14" y="300" font-size="12" fill="#0F3D2E" font-weight="600">     pickup_maps_url : VARCHAR(500)</text>
+    <text x="14" y="322" font-size="12" fill="#0F3D2E" font-weight="600">     pickup_address : VARCHAR(255)</text>
+    <text x="14" y="344" font-size="12" fill="#4A5A54">     created_at : DATETIME</text>
+  </g>
+
+  <!-- TABLE: driver_reviews -->
+  <g transform="translate(960,580)" filter="url(#shadow)">
+    <rect width="400" height="205" rx="10" fill="#FFFFFF" stroke="#E5DFD1" stroke-width="1.5"/>
+    <rect width="400" height="36" rx="10" fill="#0F3D2E"/>
+    <rect y="20" width="400" height="16" fill="#0F3D2E"/>
+    <text x="14" y="24" font-size="14" font-weight="700" fill="#FFFFFF">driver_reviews</text>
+    <text x="14" y="58" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#FF6B4A">PK</tspan>  id : INT UNSIGNED</text>
+    <text x="14" y="80" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#0F3D2E">UK/FK</tspan>  booking_id : INT UNSIGNED (→ bookings)</text>
+    <text x="14" y="102" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#1D4ED8">FK</tspan>  ride_id : INT UNSIGNED (→ rides)</text>
+    <text x="14" y="124" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#1D4ED8">FK</tspan>  driver_id : INT UNSIGNED (→ driver)</text>
+    <text x="14" y="146" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#1D4ED8">FK</tspan>  passenger_id : INT UNSIGNED (→ passenger)</text>
+    <text x="14" y="168" font-size="12" fill="#1A2421">     rating : TINYINT UNSIGNED | review_text : TEXT</text>
+    <text x="14" y="190" font-size="12" fill="#4A5A54">     created_at : DATETIME</text>
+  </g>
+
+  <!-- TABLE: contact_messages -->
+  <g transform="translate(960,835)" filter="url(#shadow)">
+    <rect width="400" height="175" rx="10" fill="#FFFFFF" stroke="#E5DFD1" stroke-width="1.5"/>
+    <rect width="400" height="36" rx="10" fill="#4A5A54"/>
+    <rect y="20" width="400" height="16" fill="#4A5A54"/>
+    <text x="14" y="24" font-size="14" font-weight="700" fill="#FFFFFF">contact_messages (Admin Inbox)</text>
+    <text x="14" y="58" font-size="12" fill="#0B2E25"><tspan font-weight="700" fill="#FF6B4A">PK</tspan>  id : INT UNSIGNED</text>
+    <text x="14" y="80" font-size="12" fill="#1A2421">     name : VARCHAR(120) | email : VARCHAR(255)</text>
+    <text x="14" y="102" font-size="12" fill="#1A2421">     subject : VARCHAR(255)</text>
+    <text x="14" y="124" font-size="12" fill="#1A2421">     message : TEXT | is_read : TINYINT(1)</text>
+    <text x="14" y="146" font-size="12" fill="#4A5A54">     created_at : DATETIME</text>
+  </g>
+</svg>

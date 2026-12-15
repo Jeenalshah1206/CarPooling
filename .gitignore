@@ -1,0 +1,22 @@
+# Local credentials and config
+config.local.php
+.env
+
+# Tailwind CLI binary
+tailwindcss.exe
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Deployment archives & local DB dumps
+deploy_infinityfree.zip
+database/full_backup.sql
+
+# External cloned tooling
+Gravitas/
